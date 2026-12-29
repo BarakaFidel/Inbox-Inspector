@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inbox Checker | Swan River Logistics IT Security</title>
+<meta name="description" content="A retro corporate email inspection game. Spot the phish, approve the real mail.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="desk">
+<div class="workstation">
+
+<section class="monitor" aria-label="Inspection workstation">
+ <div class="bezel-top"><span class="brand">SWAN-TECH</span><span class="model">CM-17S &middot; COLOUR DISPLAY</span></div>
+ <div class="screen" id="screen">
+  <header class="statusbar">
+   <span class="cell name">INBOX CHECKER v2.3</span>
+   <span class="cell">DAY <b id="hDay">--</b></span>
+   <span class="cell">SCORE <b id="hScore">0000</b></span>
+   <span class="cell">STREAK <b id="hStreak">0</b></span>
+   <span class="cell">PROCESSED <b id="hProc">00</b></span>
+   <span class="cell">FAULTS <b id="hFault">&#9633;&#9633;&#9633;</b></span>
+   <span class="cell sys">SYS <b id="hSys">STANDBY</b></span>
+  </header>
+
+  <div class="viewport" id="viewport">
+   <div id="v-title" class="view">
+    <pre class="boot"><span>SWAN-TECH BIOS v4.02  ... OK</span>
+<span>MEMORY TEST 524288K ... OK</span>
+<span>MAILGUARD SERVICE ... LOADED</span>
+<span>SWAN RIVER LOGISTICS PTY LTD, PERTH WA</span></pre>
+    <h1 class="logo">INBOX<br>CHECKER</h1>
+    <p class="tag-line">IT Security Desk &middot; Email Inspection Terminal</p>
+    <p class="blurb">Every email in the company passes through you. Read the headers, check the rulebook, then stamp each message <b class="okc">APPROVED</b> or <b class="badc">QUARANTINED</b>. Three faults and you're out.</p>
+    <button class="hwkey" id="startBtn">LOG IN [ENTER]</button>
+    <p class="hint">Keys: A approve &middot; Q quarantine &middot; Enter next</p>
+   </div>
+
+   <div id="v-memo" class="view hide"></div>
+
+   <div id="v-inspect" class="view hide">
+    <div class="win">
+     <div class="win-title"><span id="winTitle">Inbox</span><span class="winbtns">_ &#9633; x</span></div>
+     <div class="win-menu"><span>File</span><span>Message</span><span>View</span><span>Help</span></div>
+     <div class="paper doc" id="doc">
+      <div class="imprint" id="imprint"></div>
+      <table class="hdr" id="hdr"></table>
+      <div class="authrow" id="authrow"></div>
+      <h2 class="subject" id="subj"></h2>
+      <div class="msg" id="body"></div>
+      <div class="links" id="links"></div>
+      <div id="att"></div>
+     </div>
+     <div class="linkbar"><span class="lb">LINK TARGET &#9656;</span> <span id="linkTarget">hover or tap a link to inspect it</span></div>
+     <div class="printout hide" id="report" role="status" aria-live="polite"></div>
+    </div>
+   </div>
+
+   <div id="v-end" class="view hide"></div>
+  </div>
+
+  <footer class="taskbar"><span class="startbtn">&#9654; InboxChecker</span><span class="task" id="taskTitle">Login</span><span class="clock" id="clock">08:00</span></footer>
+  <div class="flash" id="flash"></div>
+  <div class="crt"></div>
+ </div>
+ <div class="bezel-bottom"><span class="lights"><i class="led on"></i> PWR <i class="led" id="ledAct"></i> ACT</span><span class="vents"></span></div>
+</section>
+
+<aside class="rulesheet" aria-label="Company rulebook">
+ <div class="clip"></div>
+ <p class="co">SWAN RIVER LOGISTICS PTY LTD</p>
+ <h2>Form IT-7<br>Email Inspection Regulations</h2>
+ <p class="rev">Rev. 2.3 &middot; Internal use only</p>
+ <h4>Domain register</h4>
+ <table class="register">
+  <tr><td>Company</td><td>swanriverlogistics.com.au</td></tr>
+  <tr><td>Partner</td><td>fremantlefreight.com.au</td></tr>
+  <tr><td>Partner</td><td>pilbaraparts.com.au</td></tr>
+  <tr id="govLine" class="hide"><td>Government</td><td>*.gov.au</td></tr>
+ </table>
+ <h4>Authentication reference</h4>
+ <ul class="notes">
+  <li><b>SPF</b> was the sending server authorised for the domain?</li>
+  <li><b>DKIM</b> is the message signature intact?</li>
+  <li><b>DMARC</b> does the domain's own policy agree?</li>
+ </ul>
+ <div id="rules"></div>
+ <p class="foot">Inspector signature: ____________</p>
+</aside>
+</div>
+
+<section class="console idle" id="console" aria-label="Decision controls">
+ <button class="stamp approve" id="btnApprove" aria-label="Approve email (A)"><span class="sbody"><span class="grip"></span><span class="neck"></span><span class="plate"><span class="face">APPROVE</span></span></span><span class="pad"></span><span class="key">[A]</span></button>
+ <div class="centre"><button class="hwkey" id="btnNext">NEXT MESSAGE &#9654;</button><span class="hint" id="consoleHint">[ENTER]</span></div>
+ <button class="stamp quarantine" id="btnQuarantine" aria-label="Quarantine email (Q)"><span class="sbody"><span class="grip"></span><span class="neck"></span><span class="plate"><span class="face">QUARANTINE</span></span></span><span class="pad"></span><span class="key">[Q]</span></button>
+</section>
+</div>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body></html>
